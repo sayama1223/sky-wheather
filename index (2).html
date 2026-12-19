@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111b1a">
+  <title>SkyCast — Weather Forecast</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#" aria-label="SkyCast home">
+        <span class="logo">☼</span>
+        <span>SkyCast<small>Weather, made clearer.</small></span>
+      </a>
+      <form class="search" id="searchForm" role="search">
+        <input id="cityInput" aria-label="Search city" placeholder="Search city (e.g. Mumbai)" value="Mumbai" autocomplete="off">
+        <button type="submit">Search <span aria-hidden="true">↗</span></button>
+      </form>
+    </header>
+
+    <main>
+      <div class="hero">
+        <section class="panel current" aria-live="polite">
+          <div class="eyebrow">Current weather</div>
+          <div class="place" id="place">Mumbai, India</div>
+          <div class="date" id="dateLine">Loading local forecast…</div>
+          <div class="weather-main">
+            <div>
+              <div class="temp"><span id="temperature">--</span><span class="degree">°</span></div>
+              <div class="condition" id="condition">Getting the latest sky conditions</div>
+              <div class="feels">Feels like <span id="feels">--</span>°</div>
+            </div>
+            <div class="weather-icon" id="mainIcon" aria-hidden="true">🌤️</div>
+          </div>
+          <div class="status" id="status" role="status"></div>
+        </section>
+
+        <section class="panel side">
+          <div><h2>Today's highlights</h2><p>A quick look at the conditions that matter.</p></div>
+          <div class="stats">
+            <div class="stat"><div class="stat-top">💧 Humidity</div><div class="stat-val"><span id="humidity">--</span><small>%</small></div></div>
+            <div class="stat"><div class="stat-top">💨 Wind speed</div><div class="stat-val"><span id="wind">--</span><small> km/h</small></div></div>
+            <div class="stat"><div class="stat-top">☀️ UV index</div><div class="stat-val" id="uv">--</div></div>
+            <div class="stat"><div class="stat-top">🌧️ Rain chance</div><div class="stat-val"><span id="rain">--</span><small>%</small></div></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel section">
+        <div class="section-head">
+          <div><h2>5-day forecast</h2><p>Plan a little ahead.</p></div>
+          <div class="units" aria-label="Temperature units">
+            <button type="button" class="active" id="cBtn" aria-pressed="true">°C</button>
+            <button type="button" id="fBtn" aria-pressed="false">°F</button>
+          </div>
+        </div>
+        <div class="forecast" id="forecast"><div class="day skeleton">Loading forecast…</div></div>
+      </section>
+
+      <section class="panel section">
+        <div class="section-head"><div><h2>Today's hourly forecast</h2><p>Weather through the day.</p></div></div>
+        <div class="hourly" id="hourly"><div class="hour">Loading…</div></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <span>SkyCast · Weather forecasting project</span>
+      <span>Forecast data: Open-Meteo</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

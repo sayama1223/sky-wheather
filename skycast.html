@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3d">
+<title>SkyCast — Weather Forecast</title>
+<style>
+:root{--bg:#0b1430;--panel:rgba(255,255,255,.085);--line:rgba(255,255,255,.13);--muted:#aebcdb;--text:#f6f8ff;--accent:#9de4ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#263e79 0,transparent 42%),radial-gradient(ellipse at 90% 30%,#193c65 0,transparent 35%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);padding:28px 18px 42px}
+.wrap{max-width:1120px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.25rem;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#8ee5ff,#8d9dff);color:#17224a;font-size:23px;box-shadow:0 8px 28px #75caff33}.tag{font-size:.78rem;color:var(--muted);margin-top:3px}.search{display:flex;gap:8px;width:min(460px,100%)}input,button{font:inherit;border:0}input{min-width:0;flex:1;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:white;outline:none}input::placeholder{color:#b4c0dc}input:focus{border-color:#9de4ff}button{cursor:pointer;border-radius:13px;padding:12px 17px;background:#a4e8ff;color:#112144;font-weight:750;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.07);transform:translateY(-1px)}button:focus-visible{outline:2px solid white;outline-offset:3px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:25px;backdrop-filter:blur(18px);box-shadow:0 18px 55px #00000015}.current{padding:28px 30px;position:relative;overflow:hidden;min-height:330px}.current:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-85px;top:-95px;background:#8be2ff12;pointer-events:none}.eyebrow{color:var(--muted);font-size:.84rem;letter-spacing:1.7px;text-transform:uppercase}.place{font-size:1.7rem;font-weight:750;margin:7px 0 3px;letter-spacing:-.6px}.date{color:var(--muted);font-size:.94rem}.weather-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.temp{font-size:clamp(4.3rem,9vw,7rem);font-weight:750;letter-spacing:-7px;line-height:1}.condition{font-size:1.08rem;margin-top:10px}.feels{color:var(--muted);font-size:.9rem;margin-top:6px}.weather-icon{font-size:clamp(5rem,10vw,8rem);filter:drop-shadow(0 12px 20px #0002);margin-right:10px}.side{padding:25px;display:flex;flex-direction:column;justify-content:space-between}.side h2,.section-head h2{font-size:1.08rem;margin:0;font-weight:700}.side p{color:var(--muted);font-size:.87rem;line-height:1.5}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.stat{padding:15px;border-radius:17px;background:#ffffff08;border:1px solid #ffffff0d}.stat-top{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.8rem}.stat-val{font-size:1.4rem;font-weight:750;margin-top:9px}.section{margin-top:22px;padding:24px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:.85rem}.forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}.day{padding:17px 8px;text-align:center;border-radius:18px;background:#ffffff08;border:1px solid #ffffff0c}.day-name{font-size:.84rem;color:var(--muted)}.day-icon{font-size:2rem;margin:13px 0}.day-cond{font-size:.75rem;color:var(--muted);min-height:28px}.day-temps{margin-top:10px;font-weight:700}.day-temps span{color:var(--muted);font-weight:500;margin-left:6px}.hourly{display:grid;grid-template-columns:repeat(8,minmax(76px,1fr));gap:10px;overflow-x:auto;padding-bottom:3px}.hour{min-width:76px;text-align:center;padding:15px 8px;border-radius:16px;background:#ffffff08}.hour-time{font-size:.8rem;color:var(--muted)}.hour-icon{font-size:1.55rem;margin:12px 0}.hour-temp{font-size:1.05rem;font-weight:750}.footer{display:flex;justify-content:space-between;gap:12px;color:#8f9fbe;font-size:.78rem;margin-top:22px;padding:0 4px}.status{font-size:.85rem;color:#ffdf9e;margin-top:12px;min-height:20px}.units{display:flex;align-items:center;gap:5px;background:#ffffff0b;padding:4px;border-radius:12px}.units button{padding:7px 11px;background:transparent;color:var(--muted);font-size:.82rem}.units button.active{background:#a4e8ff;color:#112144}.skeleton{opacity:.7}.hidden{display:none}
+@media(max-width:760px){body{padding:18px 12px 30px}.top{align-items:flex-start;flex-direction:column}.search{width:100%}.hero{grid-template-columns:1fr}.current{min-height:300px;padding:24px}.side{padding:22px}.forecast{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;padding-bottom:4px}.section{padding:19px}.temp{letter-spacing:-4px}.footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">☀</div><div>SkyCast<div class="tag">Weather, made clearer.</div></div></div>
+  <form class="search" id="searchForm" role="search"><input id="cityInput" aria-label="Search city" placeholder="Search city (e.g. Mumbai)" value="Mumbai" autocomplete="off"><button type="submit">Search ↗</button></form>
+</header>
+<main>
+<div class="hero">
+  <section class="panel current" aria-live="polite">
+    <div class="eyebrow">Current weather</div><div class="place" id="place">Mumbai, India</div><div class="date" id="dateLine">Loading local forecast…</div>
+    <div class="weather-main"><div><div class="temp"><span id="temperature">--</span><span style="font-size:.48em;vertical-align:top;letter-spacing:-2px">°</span></div><div class="condition" id="condition">Getting the latest sky conditions</div><div class="feels">Feels like <span id="feels">--</span>°</div></div><div class="weather-icon" id="mainIcon" aria-hidden="true">🌤️</div></div>
+    <div class="status" id="status" role="status"></div>
+  </section>
+  <section class="panel side"><div><h2>Today's highlights</h2><p>A quick look at the conditions that matter.</p></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top">💧 Humidity</div><div class="stat-val"><span id="humidity">--</span><small>%</small></div></div>
+      <div class="stat"><div class="stat-top">💨 Wind speed</div><div class="stat-val"><span id="wind">--</span><small> km/h</small></div></div>
+      <div class="stat"><div class="stat-top">☀️ UV index</div><div class="stat-val" id="uv">--</div></div>
+      <div class="stat"><div class="stat-top">🌧️ Rain chance</div><div class="stat-val"><span id="rain">--</span><small>%</small></div></div>
+    </div>
+  </section>
+</div>
+<section class="panel section"><div class="section-head"><div><h2>5-day forecast</h2><p>Plan a little ahead.</p></div><div class="units" aria-label="Temperature units"><button type="button" class="active" id="cBtn" aria-pressed="true">°C</button><button type="button" id="fBtn" aria-pressed="false">°F</button></div></div><div class="forecast" id="forecast"><div class="day skeleton">Loading forecast…</div></div></section>
+<section class="panel section"><div class="section-head"><div><h2>Today's hourly forecast</h2><p>Weather through the day.</p></div></div><div class="hourly" id="hourly"><div class="hour">Loading…</div></div></section>
+</main>
+<footer class="footer"><span>SkyCast · A student weather forecasting project</span><span>Forecast data: Open-Meteo · Search for any city worldwide</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let units='C', currentData=null, currentPlace=null;
+const weatherCodes={
+  0:['Clear sky','☀️'],1:['Mainly clear','🌤️'],2:['Partly cloudy','⛅'],3:['Overcast','☁️'],
+  45:['Fog','🌫️'],48:['Rime fog','🌫️'],51:['Light drizzle','🌦️'],53:['Drizzle','🌦️'],55:['Heavy drizzle','🌧️'],
+  56:['Freezing drizzle','🌧️'],57:['Freezing drizzle','🌧️'],61:['Light rain','🌦️'],63:['Rain','🌧️'],65:['Heavy rain','🌧️'],
+  66:['Freezing rain','🌧️'],67:['Heavy freezing rain','🌧️'],71:['Light snow','🌨️'],73:['Snow','🌨️'],75:['Heavy snow','❄️'],
+  77:['Snow grains','🌨️'],80:['Rain showers','🌦️'],81:['Rain showers','🌧️'],82:['Heavy showers','⛈️'],85:['Snow showers','🌨️'],
+  86:['Heavy snow showers','🌨️'],95:['Thunderstorm','⛈️'],96:['Thunderstorm with hail','⛈️'],99:['Severe thunderstorm','⛈️']
+};
+function info(code){return weatherCodes[code]||['Variable conditions','🌡️']}
+function temp(c){return units==='C'?Math.round(c):Math.round(c*9/5+32)}
+function setUnits(u){units=u;$('cBtn').classList.toggle('active',u==='C');$('fBtn').classList.toggle('active',u==='F');$('cBtn').setAttribute('aria-pressed',u==='C');$('fBtn').setAttribute('aria-pressed',u==='F');if(currentData)render(currentData,currentPlace)}
+$('cBtn').addEventListener('click',()=>setUnits('C'));$('fBtn').addEventListener('click',()=>setUnits('F'));
+function niceDay(date,i){return i===0?'Today':new Date(date+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'})}
+function render(data,place){
+ currentData=data;currentPlace=place;
+ const c=data.current, d=data.daily, h=data.hourly;
+ $('place').textContent=[place.name,place.admin1,place.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
+ $('dateLine').textContent=new Date(c.time).toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+ $('temperature').textContent=temp(c.temperature_2m);$('feels').textContent=temp(c.apparent_temperature);
+ $('condition').textContent=info(c.weather_code)[0];$('mainIcon').textContent=info(c.weather_code)[1];
+ $('humidity').textContent=c.relative_humidity_2m;$('wind').textContent=Math.round(c.wind_speed_10m);
+ $('uv').textContent=d.uv_index_max?.[0]!=null?Math.round(d.uv_index_max[0]*10)/10:'—';
+ $('rain').textContent=d.precipitation_probability_max?.[0]??0;
+ $('forecast').innerHTML=d.time.slice(0,5).map((date,i)=>`<div class="day"><div class="day-name">${niceDay(date,i)}</div><div class="day-icon" aria-hidden="true">${info(d.weather_code[i])[1]}</div><div class="day-cond">${info(d.weather_code[i])[0]}</div><div class="day-temps">${temp(d.temperature_2m_max[i])}° <span>${temp(d.temperature_2m_min[i])}°</span></div></div>`).join('');
+ const now=new Date(c.time);let indices=h.time.map((t,i)=>({t,i})).filter(x=>new Date(x.t).getDate()===now.getDate()&&new Date(x.t).getMonth()===now.getMonth());
+ if(indices.length===0){const start=h.time.findIndex(t=>new Date(t)>=now);indices=h.time.slice(Math.max(0,start),Math.max(0,start)+8).map((t,i)=>({t,i:Math.max(0,start)+i}))}
+ indices=indices.filter(x=>new Date(x.t)>=new Date(c.time)).slice(0,8);
+ if(indices.length<4){const start=Math.max(0,h.time.findIndex(t=>new Date(t)>=now));indices=h.time.slice(start,start+8).map((t,i)=>({t,i:start+i}))}
+ $('hourly').innerHTML=indices.map(({t,i})=>`<div class="hour"><div class="hour-time">${new Date(t).toLocaleTimeString(undefined,{hour:'numeric'})}</div><div class="hour-icon" aria-hidden="true">${info(h.weather_code[i])[1]}</div><div class="hour-temp">${temp(h.temperature_2m[i])}°</div></div>`).join('');
+ $('status').textContent=''; 
+}
+async function searchCity(query){
+ $('status').textContent='Searching for city…';
+ try{
+  const geo=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`);
+  if(!geo.ok)throw new Error('City search is temporarily unavailable.');
+  const gd=await geo.json();if(!gd.results?.length)throw new Error('City not found. Try another spelling or a nearby major city.');
+  const p=gd.results[0];$('status').textContent='Loading forecast…';
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=5`;
+  const res=await fetch(url);if(!res.ok)throw new Error('Could not load the forecast right now. Please try again.');
+  render(await res.json(),p);
+ }catch(e){$('status').textContent=e.message||'Something went wrong. Please try again.'}
+}
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('cityInput').value.trim();if(q)searchCity(q)});
+searchCity('Mumbai');
+</script>
+</body>
+</html>
